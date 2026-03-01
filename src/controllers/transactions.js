@@ -73,9 +73,9 @@ export async function getTransactionSummary (req, res){
     `;
 
     return res.status(200).json({
-      total_income: summary[0].total_income,
-      total_expense: summary[0].total_expense,
-      balance: summary[0].total_income - summary[0].total_expense,
+      total_income: summary[0].total_income || 0,
+      total_expense: summary[0].total_expense || 0,
+      balance: (summary[0].total_income || 0) - (summary[0].total_expense || 0),
     });
 
   } catch (error) {
